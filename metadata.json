@@ -1,0 +1,6 @@
+{
+  "name": "Echpro — Criação de Websites e E-mails Corporativos",
+  "description": "Websites profissionais a partir de 10.000 MT e e-mails corporativos na Maxixe, Inhambane e em todo Moçambique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
