@@ -123,7 +123,7 @@ export function YearEndSection({ onSelectPromo }: YearEndSectionProps) {
         </div>
 
         <p className="mt-8 text-xs text-[#6c6f77] dark:text-[#8d929e]">
-          Reserva garantida mediante sinal de 50% por M-Pesa, e-Mola, mKesh ou Transferência BCI até 31 de Dezembro de 2026. Vagas limitadas à capacidade de entrega de Janeiro de 2027.
+          Reserva garantida mediante sinal de 50% por M-Pesa, e-Mola, mKesh, BCI ou FNB até 31 de Dezembro de 2026. Vagas limitadas à capacidade de entrega de Janeiro de 2027.
         </p>
       </div>
     </section>

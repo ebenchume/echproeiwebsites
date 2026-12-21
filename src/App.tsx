@@ -10,6 +10,7 @@ import { ContactSection } from './components/ContactSection';
 import { ThemeToggle } from './components/ThemeToggle';
 import { VisitorCounter } from './components/VisitorCounter';
 import { YearEndSection } from './components/YearEndSection';
+import { PaymentSystemsSection } from './components/PaymentSystemsSection';
 import {
   HERO_IMAGE,
   DEMO_SHOWCASES,
@@ -26,6 +27,7 @@ function getInitialDarkMode(): boolean {
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState('');
+  const [selectedPayment, setSelectedPayment] = useState('');
   const [isDark, setIsDark] = useState<boolean>(getInitialDarkMode);
 
   useEffect(() => {
@@ -52,6 +54,14 @@ export default function App() {
 
   function handleSelectPlan(planFormValue: string) {
     setSelectedPlan(planFormValue);
+    const contactEl = document.getElementById('contactos');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function handleSelectPayment(paymentName: string) {
+    setSelectedPayment(paymentName);
     const contactEl = document.getElementById('contactos');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
@@ -357,21 +367,27 @@ export default function App() {
 
             <p className="mt-8 text-xs text-[#6c6f77] sm:text-sm dark:text-[#8d929e]">
               Meios de pagamento aceites em Moçambique:{' '}
-              <span className="font-medium text-[#0c0f14] dark:text-[#f2f0ec]">
+              <a
+                href="#pagamentos"
+                className="font-medium text-[#0c0f14] underline underline-offset-4 hover:text-[#102f6d] dark:text-[#f2f0ec] dark:hover:text-[#7aa6ff]"
+              >
                 {PAYMENT_METHODS.join(' · ')}
-              </span>
+              </a>
             </p>
           </div>
         </section>
 
-        {/* 7. DICAS DE ENGENHARIA WEB (+20 ANOS DE EXPERIÊNCIA) & CLOUDFLARE */}
+        {/* 7. SISTEMAS DE PAGAMENTO ONLINE — M-Pesa, e-Mola, mKesh, BCI & FNB */}
+        <PaymentSystemsSection onSelectPayment={handleSelectPayment} />
+
+        {/* 8. DICAS DE ENGENHARIA WEB (+20 ANOS DE EXPERIÊNCIA) & CLOUDFLARE */}
         <EngineeringTips />
 
-        {/* 8. FAQ */}
+        {/* 9. FAQ */}
         <FaqSection />
 
-        {/* 9. CONTACTOS */}
-        <ContactSection selectedPlan={selectedPlan} />
+        {/* 10. CONTACTOS */}
+        <ContactSection selectedPlan={selectedPlan} selectedPayment={selectedPayment} />
       </main>
 
       {/* QUIET FOOTER */}

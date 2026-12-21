@@ -177,7 +177,96 @@ export const PRICING_PLANS: PricingPlan[] = [
   },
 ];
 
-export const PAYMENT_METHODS = ['M-Pesa', 'e-Mola', 'mKesh', 'Transferência BCI'];
+export const PAYMENT_METHODS = ['M-Pesa', 'e-Mola', 'mKesh', 'BCI', 'FNB'];
+
+export interface PaymentSystem {
+  id: 'mpesa' | 'emola' | 'mkesh' | 'bci' | 'fnb';
+  name: string;
+  operator: string;
+  category: 'Carteira móvel' | 'Banco';
+  confirmation: string;
+  description: string;
+  steps: string[];
+  integrationNote: string;
+}
+
+export const PAYMENT_SYSTEMS: PaymentSystem[] = [
+  {
+    id: 'mpesa',
+    name: 'M-Pesa',
+    operator: 'Vodacom Moçambique',
+    category: 'Carteira móvel',
+    confirmation: 'Confirmação rápida',
+    description:
+      'Pagamento directo pelo telemóvel a partir de qualquer província. Ideal para sinal de adjudicação, renovações e vendas em lojas virtuais.',
+    steps: [
+      'Confirme o plano ou orçamento com a nossa equipa.',
+      'Receba os dados oficiais da conta M-Pesa no WhatsApp.',
+      'Efectue o pagamento e partilhe o comprovativo SMS.',
+    ],
+    integrationNote: 'Disponível para integração em lojas virtuais e páginas de cobrança.',
+  },
+  {
+    id: 'emola',
+    name: 'e-Mola',
+    operator: 'Movitel',
+    category: 'Carteira móvel',
+    confirmation: 'Confirmação rápida',
+    description:
+      'Alternativa ágil e amplamente utilizada em distritos e zonas comerciais de Inhambane e de todo o país.',
+    steps: [
+      'Escolha o serviço e o valor do sinal ou total.',
+      'Solicite o número oficial e-Mola da ECHPRO.',
+      'Envie a referência da transacção para arranque imediato.',
+    ],
+    integrationNote: 'Suportado nos nossos checkouts móveis ao lado do M-Pesa.',
+  },
+  {
+    id: 'mkesh',
+    name: 'mKesh',
+    operator: 'Tmcel',
+    category: 'Carteira móvel',
+    confirmation: 'Confirmação rápida',
+    description:
+      'Mais flexibilidade para clientes e empresas que operam diariamente com a carteira móvel da rede Tmcel.',
+    steps: [
+      'Selecione mKesh no pedido de orçamento.',
+      'Receba as instruções verificadas de envio.',
+      'Partilhe o comprovativo para validação do projecto.',
+    ],
+    integrationNote: 'Incluído como opção manual assistida ou checkout em projectos web.',
+  },
+  {
+    id: 'bci',
+    name: 'BCI',
+    operator: 'Banco Comercial e de Investimentos',
+    category: 'Banco',
+    confirmation: 'Mesmo dia útil (intra-banco)',
+    description:
+      'Transferência bancária segura com emissão de factura e recibo para empresas, instituições e projectos corporativos.',
+    steps: [
+      'Indique os dados de facturação da sua empresa.',
+      'Receba o NIB e a referência oficial BCI por e-mail ou WhatsApp.',
+      'Envie o talão ou comprovativo digital para emissão de recibo.',
+    ],
+    integrationNote: 'Ideal para adjudicações institucionais e contratos anuais.',
+  },
+  {
+    id: 'fnb',
+    name: 'FNB',
+    operator: 'First National Bank Moçambique',
+    category: 'Banco',
+    confirmation: 'Mesmo dia útil (intra-banco)',
+    description:
+      'Liquidação prática via banca online, aplicação móvel ou transferência NIB para clientes particulares e empresariais.',
+    steps: [
+      'Solicite os dados bancários FNB no momento da adjudicação.',
+      'Efectue a transferência com a referência do seu orçamento.',
+      'Partilhe o comprovativo em PDF ou imagem para início imediato.',
+    ],
+    integrationNote: 'Suportado com conciliação assistida e confirmação por e-mail corporativo.',
+  },
+];
 
 export const ENGINEERING_TIPS = [
   {
@@ -222,9 +311,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Uma Landing Page começa a partir de 10.000 MT. Um site institucional completo a partir de 18.000 MT e uma loja virtual a partir de 30.000 MT. Todos os valores são em Meticais e incluem design responsivo.',
   },
   {
-    question: 'Vocês fazem sites com pagamento M-Pesa e e-Mola?',
+    question: 'Que sistemas de pagamento online aceitam?',
     answer:
-      'Sim. As nossas lojas virtuais integram M-Pesa e e-Mola para que os seus clientes possam pagar directamente a partir do telemóvel, de forma simples e segura.',
+      'Aceitamos M-Pesa, e-Mola, mKesh e transferência bancária via BCI ou FNB. Também integramos estes meios de pagamento nas lojas virtuais e websites que desenvolvemos.',
   },
   {
     question: 'O e-mail corporativo funciona em todo Moçambique?',
@@ -302,7 +391,7 @@ export const YEAR_END_PROMOS: PromoOffer[] = [
     description:
       'Mantém o valor base da loja online e acrescenta contas corporativas e aceleração de entrega.',
     includes: [
-      'Integração M-Pesa e e-Mola incluída',
+      'Integração M-Pesa, e-Mola e mKesh',
       '3 contas de e-mail corporativo gratuitas',
       'Optimização inicial de cache Cloudflare',
       'Prioridade de arranque em Janeiro de 2027',
