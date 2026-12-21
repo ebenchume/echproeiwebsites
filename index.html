@@ -43,7 +43,21 @@
       content="Sites profissionais a partir de 10.000 MT. E-mails corporativos, lojas virtuais com M-Pesa e atendimento na Maxixe e em Moçambique."
     />
 
-    <meta name="theme-color" content="#f4f3f1" />
+    <meta name="theme-color" content="#f4f3f1" id="theme-color-meta" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('echpro-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (!saved && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.getElementById('theme-color-meta');
+            if (meta) meta.setAttribute('content', '#0a0d12');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Fonts: Bricolage Grotesque (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Tabular/Domains) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

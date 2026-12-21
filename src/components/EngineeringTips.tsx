@@ -2,7 +2,7 @@ import { ENGINEERING_TIPS } from '../data/echproData';
 
 export function EngineeringTips() {
   return (
-    <section className="border-t border-[#dfdcd7] bg-[#0c0f14] py-24 text-[#f4f3f1] lg:py-32">
+    <section className="border-t border-[#dfdcd7] bg-[#0c0f14] py-24 text-[#f4f3f1] lg:py-32 dark:border-[#242a35] dark:bg-[#080a0e]">
       <div className="mx-auto max-w-[1160px] px-6 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

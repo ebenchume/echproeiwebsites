@@ -78,7 +78,7 @@ export function EmailVideoDemo() {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#2a2d35] bg-[#0c0f14] text-[#f4f3f1] shadow-[0_24px_60px_-28px_rgba(12,15,20,0.45)]">
+    <div className="overflow-hidden rounded-2xl border border-[#2a2d35] bg-[#0c0f14] text-[#f4f3f1] shadow-[0_24px_60px_-28px_rgba(12,15,20,0.45)] dark:border-white/15">
       {/* Top Cinema Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 sm:px-7">
         <div className="flex items-center gap-3">

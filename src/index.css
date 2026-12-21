@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
@@ -15,6 +16,13 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #0a0d12;
+    color: #f2f0ec;
+    color-scheme: dark;
   }
 
   h1,
@@ -27,6 +35,11 @@
   ::selection {
     background-color: #102f6d;
     color: #ffffff;
+  }
+
+  html.dark ::selection {
+    background-color: #5b8ef7;
+    color: #0a0d12;
   }
 }
 

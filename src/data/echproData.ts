@@ -242,3 +242,72 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Uma Landing Page fica pronta em poucos dias úteis após a entrega dos textos e logótipo. Sites institucionais e lojas virtuais demoram entre 1 e 3 semanas.',
   },
 ];
+
+export interface PromoOffer {
+  id: string;
+  label: string;
+  title: string;
+  originalPrice: string;
+  promoPrice: string;
+  savings: string;
+  description: string;
+  includes: string[];
+  formValue: string;
+  featured?: boolean;
+}
+
+export const YEAR_END_PROMOS: PromoOffer[] = [
+  {
+    id: 'promo-arranque',
+    label: 'Oferta 01 · Arranque 2027',
+    title: 'Landing Page + E-mail Corporativo',
+    originalPrice: '13.500 MT',
+    promoPrice: '10.000 MT',
+    savings: 'Poupa 3.500 MT',
+    description:
+      'Ideal para começar 2027 com página de vendas leve no telemóvel e endereço profissional autenticado.',
+    includes: [
+      'Landing Page responsiva e SEO local',
+      '1 conta de e-mail @suaempresa.co.mz',
+      'Configuração SPF, DKIM e DMARC',
+      'Ligação directa para WhatsApp',
+    ],
+    formValue: 'Promoção Final de Ano — Landing Page + E-mail (10.000 MT)',
+  },
+  {
+    id: 'promo-empresarial',
+    label: 'Oferta 02 · -15% até 31 Dez',
+    title: 'Site Institucional Empresarial',
+    originalPrice: '18.000 MT',
+    promoPrice: '15.300 MT',
+    savings: 'Poupa 2.700 MT',
+    description:
+      'Estrutura completa de até 5 páginas com publicação Cloudflare Edge e identidade visual alinhada.',
+    includes: [
+      'Desconto directo de 15% na adjudicação',
+      'Até 5 páginas estruturadas com mapa',
+      '2 contas de e-mail no 1.º trimestre',
+      'Preparação pronta para Cloudflare Pages',
+    ],
+    formValue: 'Promoção Final de Ano — Site Institucional (-15%: 15.300 MT)',
+    featured: true,
+  },
+  {
+    id: 'promo-loja',
+    label: 'Oferta 03 · Bónus Inclusos',
+    title: 'Loja Virtual M-Pesa & e-Mola',
+    originalPrice: '34.500 MT',
+    promoPrice: '30.000 MT',
+    savings: 'Bónus de 4.500 MT',
+    description:
+      'Mantém o valor base da loja online e acrescenta contas corporativas e aceleração de entrega.',
+    includes: [
+      'Integração M-Pesa e e-Mola incluída',
+      '3 contas de e-mail corporativo gratuitas',
+      'Optimização inicial de cache Cloudflare',
+      'Prioridade de arranque em Janeiro de 2027',
+    ],
+    formValue: 'Promoção Final de Ano — Loja Virtual + Bónus (30.000 MT)',
+  },
+];
+
