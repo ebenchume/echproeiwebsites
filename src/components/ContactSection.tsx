@@ -107,7 +107,7 @@ export function ContactSection({ selectedPlan, selectedPayment = '' }: ContactSe
                   <dt className="font-semibold text-[#0c0f14] dark:text-[#f2f0ec]">E-mail</dt>
                   <dd className="mt-0.5">
                     <a
-                      href="mailto:ebenchume@echpro.mz"
+                      href="mailto:ebenchume@sapo.mz"
                       className="font-mono text-[#262930] underline-offset-4 hover:text-[#102f6d] hover:underline dark:text-[#d5d8de] dark:hover:text-[#7aa6ff]"
                     >
                       ebenchume@echpro.mz
